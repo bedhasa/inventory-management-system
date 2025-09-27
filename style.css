@@ -1,0 +1,245 @@
+:root {
+    --sidebar-width: 15rem;
+    --sidebar-bg: #212529; /* Dark background */
+    --sidebar-color: #f8f9fa; /* Light text */
+    --sidebar-hover-bg: #343a40; /* Slightly lighter dark on hover */
+    --navbar-height: 4rem; /* Adjust based on your navbar's height */
+}
+
+body {
+    overflow-x: hidden;
+    background-color: #f8f9fa;
+}
+
+#wrapper {
+    display: flex;
+}
+
+/* ------------------ Sidebar Styling ------------------ */
+
+
+/* ------------------ Responsive Adjustments ------------------ */
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0; /* Sidebar is visible on large screens */
+    }
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+        margin-left: var(--sidebar-width); /* Content starts after the sidebar */
+    }
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: calc(var(--sidebar-width) * -1); /* Sidebar is hidden on toggle */
+    }
+    #wrapper.toggled #page-content-wrapper {
+        margin-left: 0; /* Content takes up full width on toggle */
+    }
+    .navbar {
+        width: calc(100% - var(--sidebar-width));
+        left: var(--sidebar-width);
+    }
+    #wrapper.toggled .navbar {
+        width: 100%;
+        left: 0;
+    }
+}
+
+/* Add to your existing style.css file */
+/* ------------------ Item Card Styling ------------------ */
+
+.item-card {
+    height: 100%;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.item-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e9ecef;
+    margin-bottom: 0.75rem;
+}
+
+.item-icon-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    margin-right: 1rem;
+}
+
+.item-name {
+    flex-grow: 1;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.badge {
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    padding: 0.35em 0.8em;
+}
+
+.badge-in-stock {
+    background-color: #28a745; /* green */
+}
+
+.badge-low-stock {
+    background-color: #ffc107; /* orange */
+}
+
+.item-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.detail-item i {
+    width: 20px;
+    color: #6c757d;
+}
+
+.detail-item span {
+    margin-left: 0.5rem;
+}
+/* Add this to your existing style.css file */
+
+/* ------------------ Theme Variables ------------------ */
+:root {
+    --bg-color: #f8f9fa;
+    --text-color: #212529;
+    --card-bg: #fff;
+    --border-color: #e0e0e0;
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+}
+
+/* Dark Mode */
+.dark-mode {
+    --bg-color: #2c313a;
+    --text-color: #f8f9fa;
+    --card-bg: #3c434f;
+    --border-color: #4b525d;
+    --primary-color: #4da6ff;
+    --secondary-color: #ced4da;
+}
+
+/* Theme-specific color overrides */
+.theme-default { --primary-color: #0d6efd; }
+.theme-blue { --primary-color: #0d6efd; }
+.theme-green { --primary-color: #198754; }
+.theme-red { --primary-color: #dc3545; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.card-header {
+    background-color: var(--card-bg) !important;
+    border-bottom-color: var(--border-color);
+    color: var(--text-color);
+}
+
+/* .list-group-item {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+} */
+
+/* .navbar {
+    background-color: var(--card-bg) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+#sidebar-wrapper {
+    background-color: var(--sidebar-bg); /* Use existing dark sidebar variable */
+/* } */ 
+
+/* To show the primary button color change with themes */
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+/* Add this to your existing style.css file */
+
+/* Invoice Card Styling */
+.invoice-card {
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+}
+
+.invoice-header {
+    border-bottom: 2px solid #333;
+    padding-bottom: 1rem;
+}
+
+.invoice-header h2 {
+    font-size: 1.5rem;
+}
+
+.invoice-details h6 {
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.invoice-card table {
+    border-color: #e9ecef;
+}
+
+.invoice-card table th, .invoice-card table td {
+    border-color: #e9ecef;
+}
+
+.invoice-card tfoot tr {
+    background-color: #e9ecef;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #invoiceCard, #invoiceCard * {
+        visibility: visible;
+    }
+    #invoiceCard {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+    }
+    .d-print-none {
+        display: none;
+    }
+}
